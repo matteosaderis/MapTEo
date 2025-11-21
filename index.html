@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <title>Mappe GPX</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>html,body,#map{height:100%;margin:0;padding:0}</style>
+</head>
+<body>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-gpx@2.2.0/leaflet-gpx.min.js"></script>
+
+  <script>
+    const map = L.map('map').setView([44.5, 9.0], 10);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // carica più GPX dalla cartella gpxs
+    const gpxtiles = ['gpxs/giro1.gpx', 'gpxs/giro2.gpx']; // aggiungi file qui
+    gpxtiles.forEach((url, i) => {
+      new L.GPX(url, {
+        async: true,
+        marker_options: { startIconUrl: '', endIconUrl: '' }
+      }).on('loaded', function(e) {
+        map.fitBounds(e.target.getBounds(), { padding: [20, 20] });
+      }).addTo(map);
+    });
+  </script>
+</body>
+</html>
